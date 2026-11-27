@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+
+  <!-- Browser / App Window -->
+  <rect x="44" y="28" width="712" height="444" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cardShadow)"/>
+
+  <!-- Window Top Bar -->
+  <rect x="44" y="28" width="712" height="34" rx="12" fill="#f1f5f9"/>
+  <rect x="44" y="50" width="712" height="12" fill="#f1f5f9"/>
+  <line x1="44" y1="62" x2="756" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="66" cy="45" r="5" fill="#ef4444"/>
+  <circle cx="84" cy="45" r="5" fill="#f59e0b"/>
+  <circle cx="102" cy="45" r="5" fill="#10b981"/>
+  <rect x="220" y="36" width="360" height="18" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="400" y="49" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#64748b">tawsiftorabi.github.io/tools/cit-pairwise-generator.html</text>
+
+  <!-- Title & Subtitle -->
+  <text x="72" y="92" font-family="Outfit, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">CIT Pairwise Combination Table Generator</text>
+  <text x="72" y="110" font-family="Inter, Arial, sans-serif" font-size="11" fill="#64748b">CSE 4495 - Combinatorial Interaction Testing</text>
+
+  <!-- Presets Bar -->
+  <rect x="72" y="124" width="656" height="34" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="84" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Examples:</text>
+  <rect x="148" y="131" width="104" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="200" y="145" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">Paragraph Effects</text>
+  <rect x="260" y="131" width="90" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="305" y="145" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">Browser Config</text>
+  <rect x="358" y="131" width="80" height="20" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="398" y="145" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#2563eb">Video Player</text>
+  <rect x="446" y="131" width="94" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="493" y="145" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">Website Display</text>
+
+  <!-- Input Rows -->
+  <text x="72" y="176" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">Choice Name</text>
+  <text x="266" y="176" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">Values (comma-separated)</text>
+
+  <rect x="72" y="182" width="184" height="24" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="80" y="198" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">Video Quality</text>
+  <rect x="266" y="182" width="386" height="24" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="274" y="198" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">480p, 720p, 1080p, 4K</text>
+  <rect x="662" y="182" width="66" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="695" y="198" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Remove</text>
+
+  <rect x="72" y="212" width="184" height="24" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="80" y="228" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">Subtitles</text>
+  <rect x="266" y="212" width="386" height="24" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="274" y="228" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">Bengali, English, Arabic</text>
+  <rect x="662" y="212" width="66" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="695" y="228" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Remove</text>
+
+  <!-- Controls -->
+  <rect x="72" y="246" width="96" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="120" y="262" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">+ Add Choice</text>
+  <rect x="614" y="246" width="114" height="24" rx="4" fill="#2563eb"/>
+  <text x="671" y="262" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#ffffff">Generate Table</text>
+
+  <!-- Summary Bar -->
+  <text x="72" y="295" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Total possible combinations: 144 | Pairwise test cases: 16</text>
+  <rect x="640" y="280" width="88" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="684" y="295" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#0f172a">Copy as CSV</text>
+
+  <!-- Output Table -->
+  <rect x="72" y="308" width="656" height="142" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Table Header -->
+  <rect x="72" y="308" width="656" height="26" rx="6" fill="#f1f5f9"/>
+  <line x1="72" y1="334" x2="728" y2="334" stroke="#e2e8f0"/>
+  <text x="90" y="325" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">#</text>
+  <text x="140" y="325" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Video Quality</text>
+  <text x="290" y="325" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Subtitles</text>
+  <text x="435" y="325" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Audio Track</text>
+  <text x="585" y="325" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Playback Speed</text>
+
+  <!-- Row 1 -->
+  <text x="90" y="352" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">1</text>
+  <text x="140" y="352" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">480p</text>
+  <text x="290" y="352" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Bengali</text>
+  <text x="435" y="352" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Bengali</text>
+  <text x="585" y="352" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">0.75x</text>
+
+  <!-- Row 2 -->
+  <rect x="73" y="362" width="654" height="24" fill="#f8fafc"/>
+  <text x="90" y="378" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">2</text>
+  <text x="140" y="378" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">720p</text>
+  <text x="290" y="378" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">English</text>
+  <text x="435" y="378" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">English</text>
+  <text x="585" y="378" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">1.00x</text>
+
+  <!-- Row 3 -->
+  <text x="90" y="404" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">3</text>
+  <text x="140" y="404" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">1080p</text>
+  <text x="290" y="404" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Arabic</text>
+  <text x="435" y="404" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Hindi</text>
+  <text x="585" y="404" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">1.25x</text>
+
+  <!-- Row 4 -->
+  <rect x="73" y="414" width="654" height="24" fill="#f8fafc"/>
+  <text x="90" y="430" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">4</text>
+  <text x="140" y="430" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">4K</text>
+  <text x="290" y="430" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Bengali</text>
+  <text x="435" y="430" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">Hindi</text>
+  <text x="585" y="430" font-family="Inter, Arial, sans-serif" font-size="10" fill="#334155">1.5x</text>
+</svg>

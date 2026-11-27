@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools | Tawsif Torabi</title>
+  <meta name="description" content="Catalog of interactive web tools, utilities, and generators by Tawsif Torabi.">
+  <link rel="icon" type="image/x-icon" href="../assets/images/tawsif-torabi-white-icon-logo.png">
+
+  <!-- Immediate Theme Initialization to match Home page -->
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..600;1,14..32,300..600&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/style.css?v=2.5">
+
+  <style>
+    .tools-section {
+      padding-top: calc(var(--nav-height) + 48px);
+      min-height: calc(100vh - 200px);
+    }
+
+    .tools-empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* Screenshot Lightbox Modal */
+    .screenshot-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .screenshot-modal.open {
+      display: flex;
+    }
+
+    .screenshot-modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 960px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .screenshot-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .screenshot-modal-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .screenshot-modal-close {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .screenshot-modal-close:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .screenshot-modal-body {
+      padding: 16px;
+      background: var(--bg-body);
+    }
+
+    .screenshot-modal-body img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation Bar (Matches Home Page) -->
+<nav class="site-nav" id="mainNav">
+  <div class="nav-container">
+    <a class="nav-brand" href="../">
+      <img src="../assets/images/tawsif-torabi-white-icon-logo.png" class="nav-brand-img" alt="Logo">
+      <span class="nav-brand-text">Tawsif Torabi</span>
+      <span class="nav-brand-badge">Portfolio &amp; Research</span>
+    </a>
+
+    <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link-item"><a href="../#home">&larr; Portfolio Home</a></li>
+      <li class="nav-link-item"><a href="../#bio">Bio</a></li>
+      <li class="nav-link-item"><a href="../#publications">Publications</a></li>
+      <li class="nav-link-item"><a href="../#projects">Projects</a></li>
+      <li class="nav-link-item"><a href="../#experience">Experience</a></li>
+      <li class="nav-link-item"><a href="../#gallery">Gallery</a></li>
+      <li class="nav-link-item"><a href="../#blog">Blog</a></li>
+      <li class="nav-link-item active"><a href="#">Tools</a></li>
+      <li class="nav-link-item"><a href="../resume">Resume</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+        <i class="fa fa-moon-o" id="themeIcon"></i>
+      </button>
+      <a href="https://github.com/TawsifTorabi" target="_blank" class="theme-toggle-btn" title="GitHub Profile">
+        <i class="fa fa-github"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Tools Catalog Section (Matches Homepage Projects & Repositories Style) -->
+<section class="section-wrapper tools-section">
+  <div class="container-main">
+    <div class="section-head-wrap">
+      <span class="section-pretitle"><i class="fa fa-wrench"></i> Utilities &amp; Generators</span>
+      <h1 class="section-title-main">Developer <span>Tools</span></h1>
+      <p class="section-subtitle-main">
+        Interactive web-based utilities, testing generators, and lightweight developer tools built for everyday engineering workflows.
+      </p>
+    </div>
+
+    <!-- Search Input -->
+    <div class="repo-search-wrap">
+      <i class="fa fa-search repo-search-icon"></i>
+      <input
+        type="text"
+        class="repo-search-input"
+        id="toolsSearchBox"
+        placeholder="Search tools by name, description, or tech..."
+        oninput="filterTools()"
+        aria-label="Search tools"
+      >
+    </div>
+
+    <!-- Dynamic Grid -->
+    <div class="projects-grid" id="toolsCatalogGrid">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- Screenshot Preview Modal -->
+<div class="screenshot-modal" id="screenshotModal" role="dialog" aria-modal="true" aria-labelledby="screenshotModalTitle">
+  <div class="screenshot-modal-card">
+    <div class="screenshot-modal-head">
+      <h3 class="screenshot-modal-title" id="screenshotModalTitle">Tool Screenshot</h3>
+      <button type="button" class="screenshot-modal-close" onclick="closeScreenshotModal()" aria-label="Close screenshot preview">
+        <i class="fa fa-times"></i> Close
+      </button>
+    </div>
+    <div class="screenshot-modal-body">
+      <img id="screenshotModalImg" src="" alt="Tool screenshot preview">
+    </div>
+  </div>
+</div>
+
+<!-- Footer (Matches Home Page) -->
+<footer class="site-footer">
+  <div class="container-main">
+    <div class="footer-grid">
+      <!-- Col 1 -->
+      <div class="footer-col">
+        <h4>Gazi Tawsif Turabi</h4>
+        <p>
+          Robotics &amp; Computer Science Enthusiast based in Dhaka, Bangladesh. Passionate about autonomous rovers, embedded firmware, web architectures, and human-computer interactions.
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 14px;">
+          <i class="fa fa-envelope-o" style="color: var(--accent-primary);"></i> tawsiftorabi.jr@gmail.com<br>
+          <i class="fa fa-phone" style="color: var(--accent-primary);"></i> +880 186 2930 437
+        </p>
+        <div class="social-links-row" style="justify-content: flex-start; margin-top: 16px;">
+          <a class="social-icon-btn fb" href="https://facebook.com/tawsif.torabi" target="_blank"><i class="fa fa-facebook"></i></a>
+          <a class="social-icon-btn yt" href="https://youtube.com/amazingvangari" target="_blank"><i class="fa fa-youtube-play"></i></a>
+          <a class="social-icon-btn gh" href="https://github.com/tawsiftorabi" target="_blank"><i class="fa fa-github"></i></a>
+          <a class="social-icon-btn in" href="https://www.linkedin.com/in/tawsiftorabi/" target="_blank"><i class="fa fa-linkedin"></i></a>
+          <a class="social-icon-btn scholar" href="https://scholar.google.com/citations?user=WMEc9UgAAAAJ&hl=en&authuser=1" target="_blank"><i class="fa fa-graduation-cap"></i></a>
+        </div>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-list">
+          <li><a href="../#home"><i class="fa fa-angle-right"></i> Home / Bio</a></li>
+          <li><a href="../#publications"><i class="fa fa-angle-right"></i> Publications</a></li>
+          <li><a href="../#projects"><i class="fa fa-angle-right"></i> Notable Projects</a></li>
+          <li><a href="../#experience"><i class="fa fa-angle-right"></i> Experience &amp; Activities</a></li>
+          <li><a href="../#gallery"><i class="fa fa-angle-right"></i> Image Gallery</a></li>
+          <li><a href="../#blog"><i class="fa fa-angle-right"></i> Recent Blogs</a></li>
+          <li><a href="#"><i class="fa fa-angle-right"></i> Tools</a></li>
+          <li><a href="../resume"><i class="fa fa-angle-right"></i> Resume &amp; CV</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="footer-col">
+        <h4>Web Blogs &amp; Links</h4>
+        <ul class="footer-links-list">
+          <li><a href="https://faltucoder.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Faltu Coder Blog</a></li>
+          <li><a href="https://amazingvangari.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Vangari Blog</a></li>
+          <li><a href="https://tawsiftorabi.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Personal Blog</a></li>
+          <li><a href="https://uiumarsrover.org" target="_blank"><i class="fa fa-space-shuttle"></i> UIU Mars Rover Team</a></li>
+          <li><a href="https://github.com/TawsifTorabi/AurnaLightbox" target="_blank"><i class="fa fa-code"></i> Aurna Lightbox Library</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        Designed &amp; Developed with <i class="fa fa-heart" style="color: #ef4444;"></i> by <strong>Tawsif Torabi</strong>
+      </div>
+      <div>
+        Hosted with <i class="fa fa-github"></i> on GitHub Pages • Minimal &amp; Reader-Friendly Redesign
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Back To Top Button -->
+<button onclick="topFunction()" id="BTT" title="Scroll to top" aria-label="Back to top">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<script>
+  const toolsData = [
+    {
+      name: "CIT Pairwise Combination Table Generator",
+      description: "Generates minimal pairwise covering arrays for Combinatorial Interaction Testing (CIT) using the In-Parameter-Order (IPO) algorithm, with presets, wildcard toggle, and CSV export.",
+      image: "../assets/images/tools/cit-pairwise-generator.svg",
+      screenshot: "../assets/images/tools/cit-pairwise-generator.svg",
+      url: "cit-pairwise-generator.html",
+      external: false,
+      tags: ["Combinatorial Testing", "IPO Algorithm", "CSV Export", "CSE 4495"]
+    },
+    {
+      name: "Iskrin - OLED Studio",
+      description: "Web-based OLED Studio by Kathaltech featuring Canvas, Video, and Animation studios for designing and exporting graphics for OLED displays.",
+      image: "../assets/images/iskrin.svg",
+      screenshot: "../assets/images/iskrin.svg",
+      url: "https://iskrin.kathaltech.com/",
+      sourceLink: "https://github.com/TawsifTorabi/ishkrin",
+      external: true,
+      tags: ["JavaScript", "HTML", "CSS", "OLED", "Canvas"]
+    },
+    {
+      name: "MiDI2Arduino",
+      description: "Converts MIDI files to Arduino Code with some MIDI presets.",
+      image: "../assets/images/midi2arduino.jpeg",
+      screenshot: "../assets/images/midi2arduino.jpeg",
+      url: "https://tawsiftorabi.github.io/Midi2ArduinoTone",
+      sourceLink: "https://github.com/TawsifTorabi/Midi2ArduinoTone",
+      external: true,
+      tags: ["JavaScript", "HTML", "CSS", "Arduino"]
+    },
+    {
+      name: "BDIXscannerWeb",
+      description: "A Javascript tool to scan for available BDIX FTP Servers.",
+      image: "../assets/images/bdix.jpeg",
+      screenshot: "../assets/images/bdix.jpeg",
+      url: "https://tawsiftorabi.github.io/BDIXscannerWeb",
+      sourceLink: "https://github.com/TawsifTorabi/BDIXscannerWeb",
+      external: true,
+      tags: ["JavaScript", "HTML", "CSS", "Network"]
+    },
+    {
+      name: "RealtimeHTML Editor",
+      description: "Javascript Based Realtime HTML Editor for HTML beginners.",
+      image: "../assets/images/realtimeHTML.png",
+      screenshot: "../assets/images/realtimeHTML.png",
+      url: "https://tawsiftorabi.github.io/realtimeHTML",
+      sourceLink: "https://github.com/TawsifTorabi/realtimeHTML",
+      external: true,
+      tags: ["JavaScript", "HTML", "CSS", "Editor"]
+    },
+    {
+      name: "UCAMextended Extension",
+      description: "A Browser Plugin for UIU UCAM Users to add Exam Routine on UIU UCAM.",
+      image: "../assets/images/ucamextended.png",
+      screenshot: "../assets/images/ucamextended.png",
+      url: "https://tawsiftorabi.github.io/ucamextended",
+      sourceLink: "https://github.com/TawsifTorabi/ucamextended",
+      external: true,
+      tags: ["JavaScript", "Browser Extension"]
+    },
+    {
+      name: "AurnaLightbox",
+      description: "Lightweight Vanilla JS Lightbox for Websites to showcase Iframes and Images.",
+      image: "../assets/images/AurnaLightbox.png",
+      screenshot: "../assets/images/AurnaLightbox.png",
+      url: "https://tawsiftorabi.github.io/AurnaLightbox",
+      sourceLink: "https://github.com/TawsifTorabi/AurnaLightbox",
+      external: true,
+      tags: ["JavaScript", "UI Library"]
+    },
+    {
+      name: "UIUcse",
+      description: "A Simple JSON Search Engine for Recorded Course Contents for ease of access in COVID19 Lockdown.",
+      image: "../assets/images/UIUcse.png",
+      screenshot: "../assets/images/UIUcse.png",
+      url: "https://tawsiftorabi.github.io/UIUcse",
+      sourceLink: "https://github.com/TawsifTorabi/UIUcse",
+      external: true,
+      tags: ["JavaScript", "HTML", "CSS", "Search"]
+    }
+  ];
+
+  function renderTools(items) {
+    const grid = document.getElementById('toolsCatalogGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    if (items.length === 0) {
+      grid.innerHTML = `
+        <div class="tools-empty-state">
+          <i class="fa fa-search" style="font-size: 1.5rem; margin-bottom: 10px; display: block;"></i>
+          No tools matched your search query. Try another keyword.
+        </div>
+      `;
+      return;
+    }
+
+    items.forEach(tool => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+
+      const tagsHtml = (tool.tags || []).map(tag => `<span class="tech-pill">${tag}</span>`).join('');
+      const safeName = tool.name.replace(/'/g, "\\'");
+      const targetAttr = tool.external ? ' target="_blank" rel="noopener"' : '';
+      const sourceBtn = tool.sourceLink
+        ? `<a href="${tool.sourceLink}" target="_blank" rel="noopener" class="btn-proj-link"><i class="fa fa-github"></i> Source</a>`
+        : '';
+
+      card.innerHTML = `
+        <div class="project-img-wrap" style="cursor: pointer;" onclick="openScreenshotModal('${tool.screenshot}', '${safeName}')" title="Click to view screenshot">
+          <img src="${tool.image}" alt="${tool.name}" loading="lazy">
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">${tool.name}</h3>
+          <p class="project-desc">${tool.description}</p>
+          <div class="project-techs">${tagsHtml}</div>
+          <div class="project-links-row">
+            <a href="${tool.url}"${targetAttr} class="btn-proj-link primary">
+              <i class="fa fa-external-link"></i> Open Tool
+            </a>
+            <button type="button" class="btn-proj-link" onclick="openScreenshotModal('${tool.screenshot}', '${safeName}')">
+              <i class="fa fa-picture-o"></i> Screenshot
+            </button>
+            ${sourceBtn}
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function filterTools() {
+    const query = (document.getElementById('toolsSearchBox').value || '').toLowerCase().trim();
+    if (!query) {
+      renderTools(toolsData);
+      return;
+    }
+
+    const filtered = toolsData.filter(tool => {
+      const name = (tool.name || '').toLowerCase();
+      const desc = (tool.description || '').toLowerCase();
+      const tags = (tool.tags || []).join(' ').toLowerCase();
+      return name.includes(query) || desc.includes(query) || tags.includes(query);
+    });
+
+    renderTools(filtered);
+  }
+
+  function openScreenshotModal(src, title) {
+    const modal = document.getElementById('screenshotModal');
+    const img = document.getElementById('screenshotModalImg');
+    const titleEl = document.getElementById('screenshotModalTitle');
+    if (!modal || !img || !titleEl) return;
+
+    img.src = src;
+    img.alt = title + ' screenshot';
+    titleEl.textContent = title + ' — Screenshot';
+    modal.classList.add('open');
+  }
+
+  function closeScreenshotModal() {
+    const modal = document.getElementById('screenshotModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  document.getElementById('screenshotModal').addEventListener('click', function (e) {
+    if (e.target === this) closeScreenshotModal();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeScreenshotModal();
+  });
+
+  // Initial render
+  renderTools(toolsData);
+
+  // Theme Toggle Support
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  function updateThemeIcon(theme) {
+    if (!themeIcon) return;
+    if (theme === 'dark') {
+      themeIcon.className = 'fa fa-sun-o';
+    } else {
+      themeIcon.className = 'fa fa-moon-o';
+    }
+  }
+
+  const currentTheme = root.getAttribute('data-theme') || 'light';
+  updateThemeIcon(currentTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const activeTheme = root.getAttribute('data-theme') || 'light';
+      const newTheme = activeTheme === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
+
+  // Scroll to Top Button & Nav Scroll State
+  window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const btt = document.getElementById('BTT');
+    if (btt) {
+      if (winScroll > 300) {
+        btt.style.display = 'flex';
+      } else {
+        btt.style.display = 'none';
+      }
+    }
+    const nav = document.getElementById('mainNav');
+    if (nav) {
+      if (winScroll > 40) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    }
+  });
+
+  function topFunction() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Mobile Nav Toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+  }
+</script>
+
+</body>
+</html>

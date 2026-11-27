@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects Catalog | Tawsif Torabi</title>
+  <meta name="description" content="Complete catalog of robotics, embedded systems, web platforms, and developer tool projects by Tawsif Torabi.">
+  <link rel="icon" type="image/x-icon" href="../assets/images/tawsif-torabi-white-icon-logo.png">
+
+  <!-- Immediate Theme Initialization to match Home page -->
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..600;1,14..32,300..600&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/style.css?v=2.5">
+
+  <style>
+    .projects-catalog-section {
+      padding-top: calc(var(--nav-height) + 48px);
+      min-height: calc(100vh - 200px);
+    }
+
+    .projects-empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation Bar (Matches Home Page) -->
+<nav class="site-nav" id="mainNav">
+  <div class="nav-container">
+    <a class="nav-brand" href="../">
+      <img src="../assets/images/tawsif-torabi-white-icon-logo.png" class="nav-brand-img" alt="Logo">
+      <span class="nav-brand-text">Tawsif Torabi</span>
+      <span class="nav-brand-badge">Portfolio &amp; Research</span>
+    </a>
+
+    <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link-item"><a href="../#home">&larr; Portfolio Home</a></li>
+      <li class="nav-link-item"><a href="../#bio">Bio</a></li>
+      <li class="nav-link-item"><a href="../#publications">Publications</a></li>
+      <li class="nav-link-item active"><a href="#">Projects</a></li>
+      <li class="nav-link-item"><a href="../#experience">Experience</a></li>
+      <li class="nav-link-item"><a href="../#gallery">Gallery</a></li>
+      <li class="nav-link-item"><a href="../#blog">Blog</a></li>
+      <li class="nav-link-item"><a href="../tools">Tools</a></li>
+      <li class="nav-link-item"><a href="../resume">Resume</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+        <i class="fa fa-moon-o" id="themeIcon"></i>
+      </button>
+      <a href="https://github.com/TawsifTorabi" target="_blank" class="theme-toggle-btn" title="GitHub Profile">
+        <i class="fa fa-github"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Projects Catalog Section -->
+<section class="section-wrapper projects-catalog-section">
+  <div class="container-main">
+    <div class="section-head-wrap">
+      <span class="section-pretitle"><i class="fa fa-code-fork"></i> Complete Archive</span>
+      <h1 class="section-title-main">Projects <span>Catalog</span></h1>
+      <p class="section-subtitle-main">
+        Explore all robotics, embedded hardware, enterprise web systems, and developer tools—each with architecture details, engineering workarounds, and related blog posts.
+      </p>
+    </div>
+
+    <!-- Search Input -->
+    <div class="repo-search-wrap">
+      <i class="fa fa-search repo-search-icon"></i>
+      <input
+        type="text"
+        class="repo-search-input"
+        id="projectsSearchBox"
+        placeholder="Search projects by title, description, or tech..."
+        oninput="renderFilteredProjects()"
+        aria-label="Search projects"
+      >
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="projects-filter-bar">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="robotics">Robotics &amp; Hardware</button>
+      <button class="filter-btn" data-filter="web">Web &amp; Systems</button>
+      <button class="filter-btn" data-filter="tools">Tools &amp; Extensions</button>
+    </div>
+
+    <!-- Dynamic Grid -->
+    <div class="projects-grid" id="projectsCatalogGrid">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- Footer (Matches Home Page) -->
+<footer class="site-footer">
+  <div class="container-main">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Gazi Tawsif Turabi</h4>
+        <p>
+          Robotics &amp; Computer Science Enthusiast based in Dhaka, Bangladesh. Passionate about autonomous rovers, embedded firmware, web architectures, and human-computer interactions.
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 14px;">
+          <i class="fa fa-envelope-o" style="color: var(--accent-primary);"></i> tawsiftorabi.jr@gmail.com<br>
+          <i class="fa fa-phone" style="color: var(--accent-primary);"></i> +880 186 2930 437
+        </p>
+        <div class="social-links-row" style="justify-content: flex-start; margin-top: 16px;">
+          <a class="social-icon-btn fb" href="https://facebook.com/tawsif.torabi" target="_blank"><i class="fa fa-facebook"></i></a>
+          <a class="social-icon-btn yt" href="https://youtube.com/amazingvangari" target="_blank"><i class="fa fa-youtube-play"></i></a>
+          <a class="social-icon-btn gh" href="https://github.com/tawsiftorabi" target="_blank"><i class="fa fa-github"></i></a>
+          <a class="social-icon-btn in" href="https://www.linkedin.com/in/tawsiftorabi/" target="_blank"><i class="fa fa-linkedin"></i></a>
+          <a class="social-icon-btn scholar" href="https://scholar.google.com/citations?user=WMEc9UgAAAAJ&hl=en&authuser=1" target="_blank"><i class="fa fa-graduation-cap"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-list">
+          <li><a href="../#home"><i class="fa fa-angle-right"></i> Home / Bio</a></li>
+          <li><a href="../#publications"><i class="fa fa-angle-right"></i> Publications</a></li>
+          <li><a href="#"><i class="fa fa-angle-right"></i> Projects Catalog</a></li>
+          <li><a href="../#experience"><i class="fa fa-angle-right"></i> Experience &amp; Activities</a></li>
+          <li><a href="../#gallery"><i class="fa fa-angle-right"></i> Image Gallery</a></li>
+          <li><a href="../#blog"><i class="fa fa-angle-right"></i> Recent Blogs</a></li>
+          <li><a href="../tools"><i class="fa fa-angle-right"></i> Tools</a></li>
+          <li><a href="../resume"><i class="fa fa-angle-right"></i> Resume &amp; CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Web Blogs &amp; Links</h4>
+        <ul class="footer-links-list">
+          <li><a href="https://faltucoder.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Faltu Coder Blog</a></li>
+          <li><a href="https://amazingvangari.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Vangari Blog</a></li>
+          <li><a href="https://tawsiftorabi.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Personal Blog</a></li>
+          <li><a href="https://uiumarsrover.org" target="_blank"><i class="fa fa-space-shuttle"></i> UIU Mars Rover Team</a></li>
+          <li><a href="https://github.com/TawsifTorabi/AurnaLightbox" target="_blank"><i class="fa fa-code"></i> Aurna Lightbox Library</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        Designed &amp; Developed with <i class="fa fa-heart" style="color: #ef4444;"></i> by <strong>Tawsif Torabi</strong>
+      </div>
+      <div>
+        Hosted with <i class="fa fa-github"></i> on GitHub Pages • Minimal &amp; Reader-Friendly Redesign
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button onclick="topFunction()" id="BTT" title="Scroll to top" aria-label="Back to top">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<script>
+  let allProjects = [];
+  let activeCategory = 'all';
+
+  function classifyProject(p) {
+    const t = (p.technologies || []).map(x => x.toLowerCase()).join(' ');
+    const title = (p.title || '').toLowerCase();
+    if (title.includes('erp') || title.includes('izb2b') || title.includes('kathaltech') || t.includes('erp') || t.includes('portal') || t.includes('commerce')) {
+      return 'web';
+    }
+    if (t.includes('robotics') || t.includes('embedded') || t.includes('uav') || title.includes('rover') || t.includes('arduino') || t.includes('aerial')) {
+      return 'robotics';
+    }
+    if (t.includes('php') || t.includes('mysql') || t.includes('sqlite') || t.includes('websocket') || title.includes('docchamber') || title.includes('forum')) {
+      return 'web';
+    }
+    return 'tools';
+  }
+
+  function getDetailHref(p) {
+    if (p.detailsLink) {
+      if (p.detailsLink.startsWith('projects/')) {
+        return '/projects/' + p.detailsLink.replace(/^projects\//, '');
+      }
+      return p.detailsLink;
+    }
+    const slugMap = {
+      'AETHER UAV': 'aether-uav.html',
+      'UIU Mars Rover - AXIOS': 'uiu-mars-rover-axios.html',
+      'UIU Mars Rover - YGGDRASIL': 'uiu-mars-rover-yggdrasil.html',
+      'KathalTech': 'kathaltech.html',
+      'Iskrin - OLED Studio': 'iskrin-oled-studio.html',
+      'Dynasale ERP': 'dynasale-erp.html',
+      'Xceptionist ERP': 'xceptionist-erp.html',
+      'IZB2B Management Portal': 'izb2b-management-portal.html',
+      'PrinterWebsocket Framework': 'printer-websocket-framework.html',
+      'MiDI2Arduino': 'midi2arduino.html',
+      'BDIXscannerWeb': 'bdixscannerweb.html',
+      'RealtimeHTML Editor': 'realtimehtml-editor.html',
+      'CIT Pairwise Combination Table Generator': 'cit-pairwise-generator.html',
+      'UCAMextended Extension': 'ucamextended-extension.html',
+      'Web Photobooth': 'web-photobooth.html',
+      'AurnaLightbox': 'aurnalightbox.html',
+      'MiniForum': 'miniforum.html',
+      'UIUcse': 'uiucse.html',
+      'DocChamber': 'docchamber.html',
+      'WeeklySalesRegister': 'weeklysalesregister.html'
+    };
+    return slugMap[p.title] ? ('/projects/' + slugMap[p.title]) : '';
+  }
+
+  function resolveRelativePath(path) {
+    if (!path) return '';
+    if (/^(https?:)?\/\//i.test(path)) return path;
+    if (path.startsWith('/')) return path;
+    if (path.startsWith('projects/')) return '/' + path;
+    if (path.startsWith('../')) return path;
+    return '../' + path;
+  }
+
+  function renderFilteredProjects() {
+    const grid = document.getElementById('projectsCatalogGrid');
+    if (!grid) return;
+
+    const query = (document.getElementById('projectsSearchBox')?.value || '').toLowerCase().trim();
+    const filtered = allProjects.filter(p => {
+      if (activeCategory !== 'all' && classifyProject(p) !== activeCategory) return false;
+      if (!query) return true;
+      const title = (p.title || '').toLowerCase();
+      const desc = (p.description || '').toLowerCase();
+      const techs = (p.technologies || []).join(' ').toLowerCase();
+      return title.includes(query) || desc.includes(query) || techs.includes(query);
+    });
+
+    grid.innerHTML = '';
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="projects-empty-state">
+          <i class="fa fa-search" style="font-size: 1.5rem; margin-bottom: 10px; display: block;"></i>
+          No projects matched your filter. Try clearing the search or switching categories.
+        </div>
+      `;
+      return;
+    }
+
+    filtered.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+
+      const imgSrc = resolveRelativePath(p.image);
+      const detailsHref = getDetailHref(p);
+      const techPills = (p.technologies || []).map(t => `<span class="tech-pill">${t}</span>`).join('');
+
+      let linksHtml = '';
+      if (detailsHref) {
+        linksHtml += `<a href="${detailsHref}" class="btn-proj-link primary"><i class="fa fa-file-text-o"></i> Details</a>`;
+      }
+      if (p.demoLink) {
+        const dLabel = p.demoLabel || 'Demo';
+        const btnClass = detailsHref ? 'btn-proj-link' : 'btn-proj-link primary';
+        linksHtml += `<a href="${p.demoLink}" target="_blank" rel="noopener" class="${btnClass}"><i class="fa fa-external-link"></i> ${dLabel}</a>`;
+      }
+      if (p.sourceLink) {
+        linksHtml += `<a href="${p.sourceLink}" target="_blank" rel="noopener" class="btn-proj-link"><i class="fa fa-github"></i> Source</a>`;
+      }
+
+      const imgHtml = detailsHref
+        ? `<a href="${detailsHref}"><img src="${imgSrc}" alt="${p.title}" loading="lazy"></a>`
+        : `<img src="${imgSrc}" alt="${p.title}" loading="lazy">`;
+      const titleHtml = detailsHref
+        ? `<a href="${detailsHref}" style="color: inherit;">${p.title}</a>`
+        : p.title;
+
+      card.innerHTML = `
+        <div class="project-img-wrap">${imgHtml}</div>
+        <div class="project-body">
+          <h3 class="project-title">${titleHtml}</h3>
+          <p class="project-desc">${p.description}</p>
+          <div class="project-techs">${techPills}</div>
+          <div class="project-links-row">${linksHtml}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.getAttribute('data-filter') || 'all';
+      renderFilteredProjects();
+    });
+  });
+
+  fetch('../projects.json?v=3')
+    .then(res => res.json())
+    .then(data => {
+      if (Array.isArray(data)) {
+        allProjects = data;
+        renderFilteredProjects();
+      }
+    })
+    .catch(() => {
+      const grid = document.getElementById('projectsCatalogGrid');
+      if (grid) {
+        grid.innerHTML = `<div class="projects-empty-state">Could not load projects catalog.</div>`;
+      }
+    });
+
+  // Theme Toggle Support
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  function updateThemeIcon(theme) {
+    if (!themeIcon) return;
+    themeIcon.className = theme === 'dark' ? 'fa fa-sun-o' : 'fa fa-moon-o';
+  }
+
+  updateThemeIcon(root.getAttribute('data-theme') || 'light');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const activeTheme = root.getAttribute('data-theme') || 'light';
+      const newTheme = activeTheme === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const btt = document.getElementById('BTT');
+    if (btt) btt.style.display = winScroll > 300 ? 'flex' : 'none';
+    const nav = document.getElementById('mainNav');
+    if (nav) nav.classList.toggle('scrolled', winScroll > 40);
+  });
+
+  function topFunction() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  }
+</script>
+
+</body>
+</html>

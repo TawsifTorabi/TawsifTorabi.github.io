@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIT Pairwise Combination Table Generator</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #222;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px 0;
+    }
+
+    .subtitle {
+      color: #555;
+      margin: 0 0 15px 0;
+      font-size: 13px;
+    }
+
+    .presets {
+      margin-bottom: 15px;
+      padding: 8px 10px;
+      background-color: #fafafa;
+      border: 1px solid #ddd;
+    }
+
+    .presets span {
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 10px;
+      border: 1px solid #aaa;
+      background-color: #eee;
+      color: #222;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e2e2e2;
+    }
+
+    button.primary {
+      background-color: #2b579a;
+      border-color: #1e3f73;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    button.primary:hover {
+      background-color: #22467c;
+    }
+
+    .presets button {
+      margin: 2px 4px 2px 0;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+
+    .input-header {
+      display: flex;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    .input-header .col-name {
+      width: 30%;
+    }
+
+    .input-header .col-vals {
+      width: 58%;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .choice-row input[type="text"] {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 7px;
+      border: 1px solid #bbb;
+    }
+
+    .choice-row input.choice-name {
+      width: 30%;
+    }
+
+    .choice-row input.choice-vals {
+      width: 58%;
+    }
+
+    .controls {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .output-section {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #ccc;
+    }
+
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-text {
+      font-weight: bold;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #eaeaea;
+      font-weight: bold;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .wildcard {
+      color: #888;
+    }
+
+    .docs {
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid #ccc;
+      color: #333;
+    }
+
+    .docs h2 {
+      font-size: 16px;
+      margin: 0 0 8px 0;
+    }
+
+    .docs p {
+      margin: 0 0 10px 0;
+    }
+
+    .docs ol {
+      margin: 5px 0 10px 0;
+      padding-left: 20px;
+    }
+
+    .docs li {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .input-header {
+        display: none;
+      }
+      .choice-row {
+        flex-wrap: wrap;
+      }
+      .choice-row input.choice-name,
+      .choice-row input.choice-vals {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div style="margin-bottom: 12px;">
+      <a href="../" style="display: inline-block; font-size: 13px; padding: 4px 10px; border: 1px solid #aaa; background-color: #eee; color: #222; text-decoration: none;">&larr; Back to Portfolio</a>
+    </div>
+    <h1>CIT Pairwise Combination Table Generator</h1>
+    <p class="subtitle">CSE 4495 - Combinatorial Interaction Testing</p>
+
+    <div class="presets">
+      <span>Examples:</span>
+      <button type="button" onclick="loadPreset('paragraph')">Paragraph Effects</button>
+      <button type="button" onclick="loadPreset('browser')">Browser Config</button>
+      <button type="button" onclick="loadPreset('video')">Video Player</button>
+      <button type="button" onclick="loadPreset('website')">Website Display</button>
+    </div>
+
+    <div class="input-header">
+      <div class="col-name">Choice Name</div>
+      <div class="col-vals">Values (comma-separated)</div>
+    </div>
+
+    <div id="choices-list"></div>
+
+    <div class="controls">
+      <button type="button" onclick="addChoice()">+ Add Choice</button>
+      <div class="right-controls">
+        <label>
+          <input type="checkbox" id="wildcard-toggle" onchange="generateTable()" />
+          Show "-" for don't-care values
+        </label>
+        <button type="button" class="primary" onclick="generateTable()">Generate Table</button>
+      </div>
+    </div>
+
+    <div class="output-section">
+      <div class="summary-bar">
+        <div id="summary" class="summary-text"></div>
+        <button type="button" id="copy-btn" onclick="copyCSV()">Copy as CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="result-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="docs">
+      <h2>How It Works</h2>
+      <p>
+        Testing every possible combination of input parameters grows exponentially and quickly becomes impractical. Combinatorial Interaction Testing (CIT) solves this by generating a smaller set of test cases (a covering array) that guarantees every pair of values between any two parameters is tested together at least once.
+      </p>
+      <p>
+        This tool builds the table using the In-Parameter-Order (IPO) method:
+      </p>
+      <ol>
+        <li><strong>Sort by value count:</strong> Parameters are sorted from most values to fewest so the largest domains form the initial grid.</li>
+        <li><strong>Initial pairs:</strong> All combinations of the first two parameters are created as the starting rows.</li>
+        <li><strong>Horizontal extension:</strong> Each remaining parameter is added column by column. For each existing row, the algorithm picks the value that covers the highest number of new pairs with earlier columns.</li>
+        <li><strong>Vertical extension:</strong> If any pairs for the new parameter are still missing, extra rows are added (or unused "-" slots are filled) until 100% of pairs are covered.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const presets = {
+      paragraph: [
+        { name: 'Paragraph Spacing', values: 'Selected, Unselected' },
+        { name: 'Mirror Indents', values: 'Selected, Unselected' },
+        { name: 'Line Spacing', values: 'Single, Multiple, Double' }
+      ],
+      browser: [
+        { name: 'Allow Content', values: 'Allow, Restrict, Block' },
+        { name: 'Allow Cookies', values: 'Allow, Restrict, Block' },
+        { name: 'Notify Pop-Ups', values: 'Yes, No' },
+        { name: 'Warn Add-Ons', values: 'Yes, No' },
+        { name: 'Warn Attacks', values: 'Yes, No' },
+        { name: 'Warn Forgeries', values: 'Yes, No' }
+      ],
+      video: [
+        { name: 'Video Quality', values: '480p, 720p, 1080p, 4K' },
+        { name: 'Subtitles', values: 'Bengali, English, Arabic' },
+        { name: 'Audio Track', values: 'Bengali, English, Hindi' },
+        { name: 'Playback Speed', values: '0.75x, 1.00x, 1.25x, 1.5x' }
+      ],
+      website: [
+        { name: 'Bandwidth Mode', values: 'Desktop Site, Mobile Site, Text Only' },
+        { name: 'Fonts', values: 'Standard, Open-Source, Minimal' },
+        { name: 'Screen Size', values: 'Phone, Tablet, Full Size' },
+        { name: 'Language', values: 'English, French, German, Swedish' },
+        { name: 'Advertising', values: 'No, Targeted, General, Minimal' }
+      ]
+    };
+
+    let lastGeneratedHeaders = [];
+    let lastGeneratedRows = [];
+
+    function addChoice(name = '', values = '') {
+      const list = document.getElementById('choices-list');
+      const div = document.createElement('div');
+      div.className = 'choice-row';
+
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'choice-name';
+      nameInput.placeholder = 'e.g. Browser';
+      nameInput.value = name;
+
+      const valsInput = document.createElement('input');
+      valsInput.type = 'text';
+      valsInput.className = 'choice-vals';
+      valsInput.placeholder = 'e.g. Chrome, Firefox, Safari';
+      valsInput.value = values;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.textContent = 'Remove';
+      removeBtn.onclick = function () {
+        div.remove();
+        generateTable();
+      };
+
+      div.appendChild(nameInput);
+      div.appendChild(valsInput);
+      div.appendChild(removeBtn);
+      list.appendChild(div);
+    }
+
+    function loadPreset(key) {
+      const list = document.getElementById('choices-list');
+      list.innerHTML = '';
+      const items = presets[key];
+      for (let i = 0; i < items.length; i++) {
+        addChoice(items[i].name, items[i].values);
+      }
+      generateTable();
+    }
+
+    // Build a pairwise covering array using In-Parameter-Order (IPO)
+    function buildIPO(sortedChoices, startOffset) {
+      const n = sortedChoices.length;
+      if (n === 1) {
+        const single = [];
+        for (let v = 0; v < sortedChoices[0].values.length; v++) {
+          single.push([v]);
+        }
+        return single;
+      }
+
+      // 1. Start rows with all combinations of the first two choices
+      const rows = [];
+      for (let i = 0; i < sortedChoices[0].values.length; i++) {
+        for (let j = 0; j < sortedChoices[1].values.length; j++) {
+          rows.push([i, j]);
+        }
+      }
+
+      // 2. Extend one choice at a time (k = 2 to n - 1)
+      for (let k = 2; k < n; k++) {
+        const numVals = sortedChoices[k].values.length;
+
+        // Track required pairs between choice k and previous choices 0..k-1
+        const uncovered = new Set();
+        for (let prev = 0; prev < k; prev++) {
+          for (let vp = 0; vp < sortedChoices[prev].values.length; vp++) {
+            for (let vk = 0; vk < numVals; vk++) {
+              uncovered.add(prev + ':' + vp + ',' + vk);
+            }
+          }
+        }
+
+        const usedCount = new Array(numVals).fill(0);
+
+        // Horizontal extension: fill choice k into existing rows
+        for (let idx = 0; idx < rows.length; idx++) {
+          const r = (idx + startOffset) % rows.length;
+          const row = rows[r];
+          let bestVal = null;
+          let bestCovered = 0;
+
+          for (let step = 0; step < numVals; step++) {
+            const vk = (step + r + startOffset) % numVals;
+            let count = 0;
+            for (let prev = 0; prev < k; prev++) {
+              if (row[prev] !== null && uncovered.has(prev + ':' + row[prev] + ',' + vk)) {
+                count++;
+              }
+            }
+
+            if (count > bestCovered || (count > 0 && count === bestCovered && usedCount[vk] < usedCount[bestVal])) {
+              bestCovered = count;
+              bestVal = vk;
+            }
+          }
+
+          if (bestVal !== null) {
+            row.push(bestVal);
+            usedCount[bestVal]++;
+            for (let prev = 0; prev < k; prev++) {
+              if (row[prev] !== null) {
+                uncovered.delete(prev + ':' + row[prev] + ',' + bestVal);
+              }
+            }
+          } else {
+            row.push(null);
+          }
+        }
+
+        // Vertical extension: cover any remaining uncovered pairs
+        while (uncovered.size > 0) {
+          // Pick a row that can satisfy the most uncovered pairs
+          let bestRowIndex = -1;
+          let bestRowScore = 0;
+          let bestRowVal = null;
+
+          for (let r = 0; r < rows.length; r++) {
+            const row = rows[r];
+            for (let vk = 0; vk < numVals; vk++) {
+              if (row[k] !== null && row[k] !== vk) continue;
+
+              let score = 0;
+              for (let prev = 0; prev < k; prev++) {
+                if (row[prev] !== null && uncovered.has(prev + ':' + row[prev] + ',' + vk)) {
+                  score++;
+                }
+              }
+
+              if (score > bestRowScore) {
+                bestRowScore = score;
+                bestRowIndex = r;
+                bestRowVal = vk;
+              }
+            }
+          }
+
+          if (bestRowIndex !== -1) {
+            const row = rows[bestRowIndex];
+            row[k] = bestRowVal;
+            for (let prev = 0; prev < k; prev++) {
+              if (row[prev] !== null) {
+                uncovered.delete(prev + ':' + row[prev] + ',' + bestRowVal);
+              }
+            }
+          } else {
+            // Take the next uncovered pair and place it into an existing null slot or new row
+            const firstPair = uncovered.values().next().value;
+            const parts = firstPair.split(':');
+            const prev = Number(parts[0]);
+            const vals = parts[1].split(',');
+            const vp = Number(vals[0]);
+            const vk = Number(vals[1]);
+
+            let placed = false;
+            for (let r = 0; r < rows.length; r++) {
+              const row = rows[r];
+              if ((row[k] === null || row[k] === vk) && (row[prev] === null || row[prev] === vp)) {
+                row[prev] = vp;
+                row[k] = vk;
+                for (let c = 0; c < k; c++) {
+                  if (row[c] !== null) {
+                    uncovered.delete(c + ':' + row[c] + ',' + vk);
+                  }
+                }
+                placed = true;
+                break;
+              }
+            }
+
+            if (!placed) {
+              const newRow = new Array(k + 1).fill(null);
+              newRow[prev] = vp;
+              newRow[k] = vk;
+              rows.push(newRow);
+              uncovered.delete(firstPair);
+            }
+          }
+        }
+      }
+
+      return rows;
+    }
+
+    function generateTable() {
+      const rowElements = document.querySelectorAll('.choice-row');
+      const choices = [];
+
+      for (let i = 0; i < rowElements.length; i++) {
+        const name = rowElements[i].querySelector('.choice-name').value.trim() || ('Choice ' + (i + 1));
+        const raw = rowElements[i].querySelector('.choice-vals').value;
+        const parts = raw.split(',');
+        const values = [];
+
+        for (let j = 0; j < parts.length; j++) {
+          const val = parts[j].trim();
+          if (val !== '') {
+            values.push(val);
+          }
+        }
+
+        if (values.length > 0) {
+          choices.push({ name: name, values: values, originalIndex: choices.length });
+        }
+      }
+
+      const thead = document.getElementById('table-head');
+      const tbody = document.getElementById('table-body');
+      const summary = document.getElementById('summary');
+
+      if (choices.length === 0) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '<tr><td>Please enter at least one choice with comma-separated values.</td></tr>';
+        summary.textContent = '';
+        lastGeneratedHeaders = [];
+        lastGeneratedRows = [];
+        return;
+      }
+
+      // Calculate total possible combinations
+      let totalCombinations = 1;
+      for (let i = 0; i < choices.length; i++) {
+        totalCombinations *= choices[i].values.length;
+      }
+
+      // Sort choices descending by number of values
+      const sorted = choices.slice().sort(function (a, b) {
+        return b.values.length - a.values.length;
+      });
+
+      // Try a few simple tie-break offsets and keep the smallest table
+      let bestTable = null;
+      const attempts = Math.max(12, sorted[0].values.length * 4);
+      for (let offset = 0; offset < attempts; offset++) {
+        const candidate = buildIPO(sorted, offset);
+        if (bestTable === null || candidate.length < bestTable.length) {
+          bestTable = candidate;
+        }
+      }
+
+      // Map columns back to the original input order
+      const finalRows = [];
+      for (let r = 0; r < bestTable.length; r++) {
+        const mappedRow = new Array(choices.length);
+        for (let c = 0; c < sorted.length; c++) {
+          mappedRow[sorted[c].originalIndex] = bestTable[r][c];
+        }
+        finalRows.push(mappedRow);
+      }
+
+      const showWildcards = document.getElementById('wildcard-toggle').checked;
+      summary.textContent = 'Total possible combinations: ' + totalCombinations + ' | Pairwise test cases: ' + finalRows.length;
+
+      // Render table header
+      thead.innerHTML = '';
+      const headTr = document.createElement('tr');
+      const numTh = document.createElement('th');
+      numTh.textContent = '#';
+      headTr.appendChild(numTh);
+
+      lastGeneratedHeaders = ['#'];
+      for (let c = 0; c < choices.length; c++) {
+        const th = document.createElement('th');
+        th.textContent = choices[c].name;
+        headTr.appendChild(th);
+        lastGeneratedHeaders.push(choices[c].name);
+      }
+      thead.appendChild(headTr);
+
+      // Render table rows
+      tbody.innerHTML = '';
+      lastGeneratedRows = [];
+
+      for (let r = 0; r < finalRows.length; r++) {
+        const tr = document.createElement('tr');
+        const idxTd = document.createElement('td');
+        idxTd.textContent = r + 1;
+        tr.appendChild(idxTd);
+
+        const csvRow = [r + 1];
+
+        for (let c = 0; c < choices.length; c++) {
+          const td = document.createElement('td');
+          const valIndex = finalRows[r][c];
+
+          if (valIndex === null) {
+            if (showWildcards) {
+              td.textContent = '-';
+              td.className = 'wildcard';
+              csvRow.push('-');
+            } else {
+              td.textContent = choices[c].values[0];
+              csvRow.push(choices[c].values[0]);
+            }
+          } else {
+            td.textContent = choices[c].values[valIndex];
+            csvRow.push(choices[c].values[valIndex]);
+          }
+
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+        lastGeneratedRows.push(csvRow);
+      }
+    }
+
+    function copyCSV() {
+      if (lastGeneratedRows.length === 0) return;
+
+      const lines = [];
+      lines.push(lastGeneratedHeaders.map(escapeCSV).join(','));
+      for (let i = 0; i < lastGeneratedRows.length; i++) {
+        lines.push(lastGeneratedRows[i].map(escapeCSV).join(','));
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = lines.join('\n');
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(function () {
+        btn.textContent = 'Copy as CSV';
+      }, 1500);
+    }
+
+    function escapeCSV(val) {
+      const str = String(val);
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }
+
+    // Load Video Player example by default
+    loadPreset('video');
+  </script>
+</body>
+</html>

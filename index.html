@@ -1565,10 +1565,13 @@ a:hover {
 }
 
 .blog-post-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 22px;
+  padding: 20px;
   margin-bottom: 16px;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-fast);
@@ -1577,6 +1580,40 @@ a:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: var(--border-strong);
+}
+.blog-post-thumb-wrap {
+  flex-shrink: 0;
+  width: 170px;
+  height: 115px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  display: block;
+}
+.blog-post-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-fast);
+}
+.blog-post-card:hover .blog-post-thumb {
+  transform: scale(1.03);
+}
+.blog-post-content {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .blog-post-card {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .blog-post-thumb-wrap {
+    width: 100%;
+    height: 180px;
+  }
 }
 .blog-post-title {
   font-size: 1.15rem;
@@ -2182,6 +2219,7 @@ a:hover {
       <li class="nav-link-item"><a href="#gallery">Gallery</a></li>
       <li class="nav-link-item"><a href="#blog">Blog</a></li>
       <li class="nav-link-item"><a href="#repositories">Repositories</a></li>
+      <li class="nav-link-item"><a href="tools">Tools</a></li>
       <li class="nav-link-item"><a href="resume">Resume</a></li>
     </ul>
 
@@ -2428,6 +2466,12 @@ a:hover {
     <!-- Dynamic Grid -->
     <div class="projects-grid" id="portfolio-container">
       <!-- Injected via JavaScript -->
+    </div>
+
+    <div style="text-align: center; margin-top: 28px;">
+      <a href="projects" class="btn-proj-link primary" style="display: inline-flex; width: auto; padding: 10px 20px;">
+        <i class="fa fa-th-large"></i> Browse Full Projects Catalog
+      </a>
     </div>
   </div>
 </section>
@@ -3154,6 +3198,15 @@ a:hover {
 
 <!-- Blogger JSONP callback scripts -->
 <script>
+  function extractBloggerThumb(entry) {
+    if (entry.media$thumbnail && entry.media$thumbnail.url) {
+      return entry.media$thumbnail.url.replace(/\/s\d+(-[a-zA-Z0-9]+)?\//, '/s640/');
+    }
+    const html = entry.content?.$t || entry.summary?.$t || '';
+    const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+    return match ? match[1] : '';
+  }
+
   function recentPost(json) {
     if (!json || !json.feed || !json.feed.entry) return;
     let output = '';
@@ -3161,17 +3214,28 @@ a:hover {
     for (let i = 0; i < entries.length; i++) {
       let postUrl = entries[i].link.find(l => l.rel === 'alternate')?.href || '#';
       let postTitle = entries[i].title.$t;
-      let postSummary = entries[i].summary 
-        ? entries[i].summary.$t.substring(0, 240) + '...' 
-        : (entries[i].content ? entries[i].content.$t.replace(/<[^>]+>/g, '').substring(0, 240) + '...' : 'Click to read full post.');
+      let rawSummary = entries[i].summary
+        ? entries[i].summary.$t
+        : (entries[i].content ? entries[i].content.$t : '');
+      let cleanSummary = rawSummary.replace(/<[^>]+>/g, '').trim();
+      let postSummary = cleanSummary
+        ? (cleanSummary.length > 220 ? cleanSummary.substring(0, 220) + '...' : cleanSummary)
+        : 'Click to read full post.';
+      let thumbUrl = extractBloggerThumb(entries[i]);
+      let thumbHtml = thumbUrl
+        ? `<a href="${postUrl}" target="_blank" class="blog-post-thumb-wrap"><img src="${thumbUrl}" alt="${postTitle.replace(/"/g, '&quot;')}" class="blog-post-thumb" loading="lazy"></a>`
+        : '';
       
       output += `
         <article class="blog-post-card">
-          <h4 class="blog-post-title"><a href="${postUrl}" target="_blank">${postTitle}</a></h4>
-          <p class="blog-post-summary">${postSummary}</p>
-          <a href="${postUrl}" target="_blank" style="font-size: 0.82rem; font-weight: 600; color: var(--accent-primary);">
-            Read Full Article &rarr;
-          </a>
+          ${thumbHtml}
+          <div class="blog-post-content">
+            <h4 class="blog-post-title"><a href="${postUrl}" target="_blank">${postTitle}</a></h4>
+            <p class="blog-post-summary">${postSummary}</p>
+            <a href="${postUrl}" target="_blank" style="font-size: 0.82rem; font-weight: 600; color: var(--accent-primary);">
+              Read Full Article &rarr;
+            </a>
+          </div>
         </article>
       `;
     }
@@ -3261,6 +3325,7 @@ a:hover {
           <li><a href="#experience"><i class="fa fa-angle-right"></i> Experience &amp; Activities</a></li>
           <li><a href="#gallery"><i class="fa fa-angle-right"></i> Image Gallery</a></li>
           <li><a href="#blog"><i class="fa fa-angle-right"></i> Recent Blogs</a></li>
+          <li><a href="tools"><i class="fa fa-angle-right"></i> Tools</a></li>
           <li><a href="resume"><i class="fa fa-angle-right"></i> Resume &amp; CV</a></li>
         </ul>
       </div>
@@ -3299,7 +3364,7 @@ a:hover {
      ========================================================================== -->
 <script>
   // Static Fallback Data
-  const fallbackProjects = [{"title": "AETHER UAV", "description": "Advanced Electronic Tactical Hybrid Emergency Reconnaissance UAV is a UAS Platform prototype to deploy as a tactical or search-and-rescue assistance device", "image": "assets/images/aetheruav.jpg", "technologies": ["Embedded Systems", "Robotics", "UAV", "Aerial Systems", "CPP", "JavaScript", "Python"], "sourceLink": "https://github.com/TawsifTorabi/AETHER_UAV"}, {"title": "UIU Mars Rover - AXIOS", "description": "UIU 4th Gen Mars Rover. I worked as Co-Team Lead & Electrical System Sub-System Lead.", "image": "assets/images/axios.jpg", "technologies": ["Embedded Systems", "Robotics", "CPP"], "sourceLink": "https://uiumarsrover.org/projects/yggdrasil-details.html", "demoLink": "https://uiumarsrover.org/video/video_play.html?id=xgVbjqFUdvA&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20AXIOS%20%7C%20URC%20SAR%202025"}, {"title": "UIU Mars Rover - YGGDRASIL", "description": "UIU 3rd Gen Mars Rover. I worked as Embedded System Engineer in the Electrical System Sub-Team.", "image": "assets/images/yggdrasil.jpg", "technologies": ["Embedded Systems", "Robotics", "CPP"], "sourceLink": "https://uiumarsrover.org/projects/yggdrasil-details.html", "demoLink": "https://uiumarsrover.org/video/video_play.html?id=uKANf94gSFs&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20YGGDRASIL%20%7C%20URC%20SAR%202024"}, {"title": "KathalTech", "description": "Best Robotics & Electronics Shop in Bangladesh. Comprehensive e-commerce storefront providing robotics kits, development boards, sensors, and DIY hardware components.", "image": "assets/images/kathaltech.jpg", "technologies": ["E-Commerce", "Web Platform", "PHP", "MySQL", "Electronics"], "demoLink": "https://kathaltech.com/", "demoLabel": "Visit Shop"}, {"title": "Dynasale ERP", "description": "Executive Business Intelligence & ERP system used by KathalTech. Features real-time revenue analytics, profit waterfalls, POS thermal printing queue, consignment status, and automated order fulfillment.", "image": "assets/images/dynasale_ERP.jpg", "technologies": ["ERP", "Business Intelligence", "PHP", "MySQL", "REST APIs", "Analytics"], "demoLink": "https://kathaltech.com/", "demoLabel": "Platform Info"}, {"title": "Xceptionist ERP", "description": "Developed for and used by Xceptionist Intelligent Business Systems. Streamlines active client management, recurring billing, financial accounting, and support ticketing workflows.", "image": "assets/images/xceptionist_erp.jpg", "technologies": ["ERP", "Enterprise Systems", "PHP", "REST APIs", "Billing Engine"], "demoLink": "https://xceptionist.com/", "demoLabel": "Xceptionist"}, {"title": "IZB2B Management Portal", "description": "Enterprise B2B management portal developed by Xceptionist, used by IZ P\u00e2tisserie & Cafe Pvt. Ltd. Controls large-scale B2B order lifecycles, kitchen dispatch queues, partner CRM, and financial diagnostics.", "image": "assets/images/izb2b.jpg", "technologies": ["B2B Portal", "Enterprise CRM", "Analytics Deck", "PHP", "Supply Chain"], "demoLink": "https://xceptionist.com/", "demoLabel": "Live Deck"}, {"title": "PrinterWebsocket Framework", "description": "A Client-Server Framework to allow Web Apps to use POS Thermal Printers for Silent Printing.", "image": "assets/images/printerwebsocket.png", "technologies": ["Python", "javaScript", "WebSocket"], "sourceLink": "https://github.com/TawsifTorabi/PrinterWebsocket"}, {"title": "MiDI2Arduino", "description": "Converts MIDI files to Arduino Code with some MIDI presets.", "image": "assets/images/midi2arduino.jpeg", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/Midi2ArduinoTone", "sourceLink": "https://github.com/TawsifTorabi/Midi2ArduinoTone"}, {"title": "BDIXscannerWeb", "description": "A Javascript tool to scan for available BDIX FTP Servers", "image": "assets/images/bdix.jpeg", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/BDIXscannerWeb", "sourceLink": "https://github.com/TawsifTorabi/BDIXscannerWeb"}, {"title": "RealtimeHTML Editor", "description": "Javascript Based Realtime HTML Editor for HTML beginners", "image": "assets/images/realtimeHTML.png", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/realtimeHTML", "sourceLink": "https://github.com/TawsifTorabi/realtimeHTML"}, {"title": "UCAMextended Extension", "description": "A Browser Plugin for UIU UCAM Users to add Exam Routine on UIU UCAM", "image": "assets/images/ucamextended.png", "technologies": ["JavaScript"], "demoLink": "https://tawsiftorabi.github.io/ucamextended", "sourceLink": "https://github.com/TawsifTorabi/ucamextended"}, {"title": "Web Photobooth", "description": "A Web App for Kiosk Booths allows users to capture photos using esp32 remote & Hand Gesture", "image": "assets/images/webphotobooth.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "Embedded Systems", "CPP", "WebSocket"], "demoLink": "https://tawsiftorabi.github.io/Web_Photobooth", "sourceLink": "https://github.com/TawsifTorabi/Web_Photobooth"}, {"title": "AurnaLightbox", "description": "Lightweight Vanilla JS Lightbox for Websites to showcase Iframes and Images", "image": "assets/images/AurnaLightbox.png", "technologies": ["JavaScript"], "demoLink": "https://tawsiftorabi.github.io/AurnaLightbox", "sourceLink": "https://github.com/TawsifTorabi/AurnaLightbox"}, {"title": "MiniForum", "description": "A Simple Social Platform using PHP & MySQL", "image": "assets/images/MiniForum.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "MySQL"], "sourceLink": "https://github.com/TawsifTorabi/MiniForum/"}, {"title": "UIUcse", "description": "A Simple JSON Search Engine for Recorded Course Contents for ease of access in COVID19 Lockdown", "image": "assets/images/UIUcse.png", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/UIUcse", "sourceLink": "https://github.com/TawsifTorabi/UIUcse"}, {"title": "DocChamber", "description": "Dynamic Appointment Management & Tokenization System for Hospitals & Medical Centers", "image": "assets/images/DocChamber.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "MySQL"], "sourceLink": "https://github.com/TawsifTorabi/DocChamber_Appointment_System"}, {"title": "WeeklySalesRegister", "description": "Weekly Magazine Sales Tracking System with Report Generation in PHP and SQLite. I had quite the challange to generate the Bangla Font PDFs using PHP mPDF Library.", "image": "assets/images/WeeklySalesRegister.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "SQLite"], "sourceLink": "https://github.com/TawsifTorabi/WeeklySalesRegister"}];
+  const fallbackProjects = [{"title": "AETHER UAV", "description": "Advanced Electronic Tactical Hybrid Emergency Reconnaissance UAV is a UAS Platform prototype to deploy as a tactical or search-and-rescue assistance device", "image": "assets/images/aetheruav.jpg", "technologies": ["Embedded Systems", "Robotics", "UAV", "Aerial Systems", "CPP", "JavaScript", "Python"], "sourceLink": "https://github.com/TawsifTorabi/AETHER_UAV", "detailsLink": "projects/aether-uav.html"}, {"title": "UIU Mars Rover - AXIOS", "description": "UIU 4th Gen Mars Rover. I worked as Co-Team Lead & Electrical System Sub-System Lead.", "image": "assets/images/axios.jpg", "technologies": ["Embedded Systems", "Robotics", "CPP"], "sourceLink": "https://uiumarsrover.org/projects/yggdrasil-details.html", "demoLink": "https://uiumarsrover.org/video/video_play.html?id=xgVbjqFUdvA&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20AXIOS%20%7C%20URC%20SAR%202025", "detailsLink": "projects/uiu-mars-rover-axios.html"}, {"title": "UIU Mars Rover - YGGDRASIL", "description": "UIU 3rd Gen Mars Rover. I worked as Embedded System Engineer in the Electrical System Sub-Team.", "image": "assets/images/yggdrasil.jpg", "technologies": ["Embedded Systems", "Robotics", "CPP"], "sourceLink": "https://uiumarsrover.org/projects/yggdrasil-details.html", "demoLink": "https://uiumarsrover.org/video/video_play.html?id=uKANf94gSFs&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20YGGDRASIL%20%7C%20URC%20SAR%202024", "detailsLink": "projects/uiu-mars-rover-yggdrasil.html"}, {"title": "KathalTech", "description": "Best Robotics & Electronics Shop in Bangladesh. Comprehensive e-commerce storefront providing robotics kits, development boards, sensors, and DIY hardware components.", "image": "assets/images/kathaltech.jpg", "technologies": ["E-Commerce", "Web Platform", "PHP", "MySQL", "Electronics"], "demoLink": "https://kathaltech.com/", "demoLabel": "Visit Shop", "detailsLink": "projects/kathaltech.html"}, {"title": "Iskrin - OLED Studio", "description": "Web-based OLED Studio by Kathaltech featuring Canvas, Video, and Animation studios for designing and exporting graphics for OLED displays.", "image": "assets/images/iskrin.svg", "technologies": ["JavaScript", "HTML", "CSS", "OLED", "Canvas"], "demoLink": "https://iskrin.kathaltech.com/", "demoLabel": "Open Studio", "sourceLink": "https://github.com/TawsifTorabi/ishkrin", "detailsLink": "projects/iskrin-oled-studio.html"}, {"title": "Dynasale ERP", "description": "Executive Business Intelligence & ERP system used by KathalTech. Features real-time revenue analytics, profit waterfalls, POS thermal printing queue, consignment status, and automated order fulfillment.", "image": "assets/images/dynasale_ERP.jpg", "technologies": ["ERP", "Business Intelligence", "PHP", "MySQL", "REST APIs", "Analytics"], "demoLink": "https://kathaltech.com/", "demoLabel": "Platform Info", "detailsLink": "projects/dynasale-erp.html"}, {"title": "Xceptionist ERP", "description": "Developed for and used by Xceptionist Intelligent Business Systems. Streamlines active client management, recurring billing, financial accounting, and support ticketing workflows.", "image": "assets/images/xceptionist_erp.jpg", "technologies": ["ERP", "Enterprise Systems", "PHP", "REST APIs", "Billing Engine"], "demoLink": "https://xceptionist.com/", "demoLabel": "Xceptionist", "detailsLink": "projects/xceptionist-erp.html"}, {"title": "IZB2B Management Portal", "description": "Enterprise B2B management portal developed by Xceptionist, used by IZ Pâtisserie & Cafe Pvt. Ltd. Controls large-scale B2B order lifecycles, kitchen dispatch queues, partner CRM, and financial diagnostics.", "image": "assets/images/izb2b.jpg", "technologies": ["B2B Portal", "Enterprise CRM", "Analytics Deck", "PHP", "Supply Chain"], "demoLink": "https://xceptionist.com/", "demoLabel": "Live Deck", "detailsLink": "projects/izb2b-management-portal.html"}, {"title": "PrinterWebsocket Framework", "description": "A Client-Server Framework to allow Web Apps to use POS Thermal Printers for Silent Printing.", "image": "assets/images/printerwebsocket.png", "technologies": ["Python", "javaScript", "WebSocket"], "sourceLink": "https://github.com/TawsifTorabi/PrinterWebsocket", "detailsLink": "projects/printer-websocket-framework.html"}, {"title": "MiDI2Arduino", "description": "Converts MIDI files to Arduino Code with some MIDI presets.", "image": "assets/images/midi2arduino.jpeg", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/Midi2ArduinoTone", "sourceLink": "https://github.com/TawsifTorabi/Midi2ArduinoTone", "detailsLink": "projects/midi2arduino.html"}, {"title": "BDIXscannerWeb", "description": "A Javascript tool to scan for available BDIX FTP Servers", "image": "assets/images/bdix.jpeg", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/BDIXscannerWeb", "sourceLink": "https://github.com/TawsifTorabi/BDIXscannerWeb", "detailsLink": "projects/bdixscannerweb.html"}, {"title": "RealtimeHTML Editor", "description": "Javascript Based Realtime HTML Editor for HTML beginners", "image": "assets/images/realtimeHTML.png", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/realtimeHTML", "sourceLink": "https://github.com/TawsifTorabi/realtimeHTML", "detailsLink": "projects/realtimehtml-editor.html"}, {"title": "CIT Pairwise Combination Table Generator", "description": "Generates minimal pairwise covering arrays for Combinatorial Interaction Testing (CIT) using the In-Parameter-Order (IPO) algorithm, with presets and CSV export.", "image": "assets/images/tools/cit-pairwise-generator.svg", "technologies": ["JavaScript", "HTML", "CSS", "Combinatorial Testing"], "demoLink": "tools/cit-pairwise-generator.html", "demoLabel": "Open Tool", "detailsLink": "projects/cit-pairwise-generator.html"}, {"title": "UCAMextended Extension", "description": "A Browser Plugin for UIU UCAM Users to add Exam Routine on UIU UCAM", "image": "assets/images/ucamextended.png", "technologies": ["JavaScript"], "demoLink": "https://tawsiftorabi.github.io/ucamextended", "sourceLink": "https://github.com/TawsifTorabi/ucamextended", "detailsLink": "projects/ucamextended-extension.html"}, {"title": "Web Photobooth", "description": "A Web App for Kiosk Booths allows users to capture photos using esp32 remote & Hand Gesture", "image": "assets/images/webphotobooth.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "Embedded Systems", "CPP", "WebSocket"], "demoLink": "https://tawsiftorabi.github.io/Web_Photobooth", "sourceLink": "https://github.com/TawsifTorabi/Web_Photobooth", "detailsLink": "projects/web-photobooth.html"}, {"title": "AurnaLightbox", "description": "Lightweight Vanilla JS Lightbox for Websites to showcase Iframes and Images", "image": "assets/images/AurnaLightbox.png", "technologies": ["JavaScript"], "demoLink": "https://tawsiftorabi.github.io/AurnaLightbox", "sourceLink": "https://github.com/TawsifTorabi/AurnaLightbox", "detailsLink": "projects/aurnalightbox.html"}, {"title": "MiniForum", "description": "A Simple Social Platform using PHP & MySQL", "image": "assets/images/MiniForum.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "MySQL"], "sourceLink": "https://github.com/TawsifTorabi/MiniForum/", "detailsLink": "projects/miniforum.html"}, {"title": "UIUcse", "description": "A Simple JSON Search Engine for Recorded Course Contents for ease of access in COVID19 Lockdown", "image": "assets/images/UIUcse.png", "technologies": ["JavaScript", "HTML", "CSS"], "demoLink": "https://tawsiftorabi.github.io/UIUcse", "sourceLink": "https://github.com/TawsifTorabi/UIUcse", "detailsLink": "projects/uiucse.html"}, {"title": "DocChamber", "description": "Dynamic Appointment Management & Tokenization System for Hospitals & Medical Centers", "image": "assets/images/DocChamber.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "MySQL"], "sourceLink": "https://github.com/TawsifTorabi/DocChamber_Appointment_System", "detailsLink": "projects/docchamber.html"}, {"title": "WeeklySalesRegister", "description": "Weekly Magazine Sales Tracking System with Report Generation in PHP and SQLite. I had quite the challange to generate the Bangla Font PDFs using PHP mPDF Library.", "image": "assets/images/WeeklySalesRegister.png", "technologies": ["JavaScript", "HTML", "CSS", "PHP", "SQLite"], "sourceLink": "https://github.com/TawsifTorabi/WeeklySalesRegister", "detailsLink": "projects/weeklysalesregister.html"}];
   const fallbackGallery = [{"src": "assets/images/team_1 (1).jpeg", "caption": "The UIU Mars Rover Team 2025"}, {"src": "assets/images/team_1 (1).jpg", "caption": "Axios Rover Performing the Science Life Searching Expedition Mission on the Mars Desert Research Station, Utah at URC 2025"}, {"src": "assets/images/team_1 (2).jpg", "caption": "After Taking the 6th Place and the best science team at URC 2025 Utah, USA"}, {"src": "assets/images/team_1 (3).jpg", "caption": "UIU Mars Rover Team 2025 Journey to URC"}, {"src": "assets/images/20260227_173558.jpg", "caption": "2026 Rover AURION, I retired midway from the team to focus on my researches and startups before the URC 2026"}, {"src": "assets/images/SAVE_20250805_233011.jpg", "caption": "With Axios Rover, at ARC 2025, Middle East Technical University, Ankara, Turkiye"}, {"src": "assets/images/IMG_20250531_084357710.jpg", "caption": "URC 2025 Utah, USA - Axios Rover Performing ERD Mission - camera: Myself"}, {"src": "assets/images/IMG-20250128-WA0049.jpg", "caption": "My Thesis Group"}, {"src": "assets/images/1734034841169.jpg", "caption": "2nd Runner-Up in Techathon - TechnoCrats v2 in IUBAT 2024"}, {"src": "assets/images/1749721704351.jpg", "caption": "UIU Mars Rover Team is 6th in Worldwide Rank at URC 2025"}, {"src": "assets/images/1750003527354.jpg", "caption": "Visit to Mars Desert Research Station at Hanksville, Utah, USA 2025"}, {"src": "assets/images/1749120493288.jpg", "caption": "Four Bangladeshi Team groups up for a Photo at Utah, USA 2025"}, {"src": "assets/images/1748963691174.jpg", "caption": "UIU Mars Rover Team at URC 2025 at Utah, USA"}, {"src": "assets/images/1748840697173.jpg", "caption": "Putting up the flag at URC 2025 at Utah, USA"}, {"src": "assets/images/1741142090778.jpg", "caption": "With AXIOS, UIU 4th Generation Mars Rover 2025"}, {"src": "assets/images/1734356266673.jpg", "caption": "Six Rover Teams of Bangladesh in One Frame at BRAC University, 2024"}, {"src": "assets/images/1734352552339.jpg", "caption": "At 'From Earth to Orbit' Seminar at BRAC University, 2024"}, {"src": "assets/images/1732561812911.jpg", "caption": "Taking a Robotics Workshop at UIU Robotics Club, United International University, 2024"}, {"src": "assets/images/1728679424061.jpg", "caption": "Champion in Software Engineering Category at UIU CSE Project Show Summer '24"}, {"src": "assets/images/1728574785480.jpg", "caption": "Freshers Reception and Robotics Workshop with UIU Robotics Club 2024"}];
 
   // ==========================================================================
@@ -3567,9 +3632,13 @@ a:hover {
       const techPills = (p.technologies || []).map(t => `<span class="tech-pill">${t}</span>`).join('');
       
       let linksHtml = '';
+      if (p.detailsLink) {
+        linksHtml += `<a href="${p.detailsLink}" class="btn-proj-link primary"><i class="fa fa-file-text-o"></i> Details</a>`;
+      }
       if (p.demoLink) {
         const dLabel = p.demoLabel || 'Demo';
-        linksHtml += `<a href="${p.demoLink}" target="_blank" class="btn-proj-link primary"><i class="fa fa-external-link"></i> ${dLabel}</a>`;
+        const btnClass = p.detailsLink ? 'btn-proj-link' : 'btn-proj-link primary';
+        linksHtml += `<a href="${p.demoLink}" target="_blank" class="${btnClass}"><i class="fa fa-external-link"></i> ${dLabel}</a>`;
       }
       if (p.downloadLink) {
         linksHtml += `<a href="${p.downloadLink}" target="_blank" class="btn-proj-link"><i class="fa fa-download"></i> Download</a>`;
@@ -3578,12 +3647,19 @@ a:hover {
         linksHtml += `<a href="${p.sourceLink}" target="_blank" class="btn-proj-link"><i class="fa fa-github"></i> Source</a>`;
       }
 
+      const imgHtml = p.detailsLink
+        ? `<a href="${p.detailsLink}"><img src="${p.image}" alt="${p.title}" loading="lazy"></a>`
+        : `<img src="${p.image}" alt="${p.title}" loading="lazy">`;
+      const titleHtml = p.detailsLink
+        ? `<a href="${p.detailsLink}" style="color: inherit;">${p.title}</a>`
+        : p.title;
+
       card.innerHTML = `
         <div class="project-img-wrap">
-          <img src="${p.image}" alt="${p.title}" loading="lazy">
+          ${imgHtml}
         </div>
         <div class="project-body">
-          <h3 class="project-title">${p.title}</h3>
+          <h3 class="project-title">${titleHtml}</h3>
           <p class="project-desc">${p.description}</p>
           <div class="project-techs">${techPills}</div>
           <div class="project-links-row">${linksHtml}</div>
@@ -3596,7 +3672,7 @@ a:hover {
   async function loadProjects() {
     renderProjects('all'); // Render instantly!
     try {
-      const response = await fetch('projects.json');
+      const response = await fetch('projects.json?v=3');
       if (response.ok) {
         const projects = await response.json();
         if (Array.isArray(projects) && projects.length > 0) {

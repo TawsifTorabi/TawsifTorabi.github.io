@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="iskrinBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#iskrinBg)"/>
+
+  <!-- App Frame -->
+  <rect x="36" y="28" width="728" height="444" rx="12" fill="#131620" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Top Toolbar -->
+  <rect x="36" y="28" width="728" height="48" rx="12" fill="#1a1f2e"/>
+  <rect x="36" y="64" width="728" height="12" fill="#1a1f2e"/>
+  <line x1="36" y1="76" x2="764" y2="76" stroke="#2d3748" stroke-width="1"/>
+
+  <!-- Brand -->
+  <text x="58" y="55" font-family="Outfit, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Iskrin</text>
+  <text x="112" y="55" font-family="Inter, Arial, sans-serif" font-size="11" fill="#94a3b8">by Kathaltech</text>
+  <rect x="192" y="40" width="78" height="22" rx="6" fill="#0f172a" stroke="#00f0ff" stroke-opacity="0.5"/>
+  <text x="231" y="55" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#00f0ff">OLED 1.3"</text>
+
+  <!-- Studio Tabs -->
+  <rect x="310" y="38" width="114" height="26" rx="6" fill="#00f0ff" fill-opacity="0.15" stroke="#00f0ff" stroke-opacity="0.7"/>
+  <text x="367" y="55" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#00f0ff">Canvas Studio</text>
+
+  <rect x="432" y="38" width="110" height="26" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="487" y="55" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Video Studio</text>
+
+  <rect x="550" y="38" width="128" height="26" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="614" y="55" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Animation Studio</text>
+
+  <!-- Left Tool Rail -->
+  <rect x="52" y="94" width="52" height="356" rx="8" fill="#1a1f2e" stroke="#2d3748"/>
+  <rect x="64" y="110" width="28" height="28" rx="6" fill="#00f0ff" fill-opacity="0.2" stroke="#00f0ff"/>
+  <circle cx="78" cy="124" r="4" fill="#00f0ff"/>
+  <rect x="64" y="148" width="28" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+  <rect x="72" y="156" width="12" height="12" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="64" y="186" width="28" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+  <circle cx="78" cy="200" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="64" y="224" width="28" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+  <line x1="70" y1="246" x2="86" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Center OLED Screen Canvas -->
+  <rect x="128" y="106" width="440" height="250" rx="10" fill="#000000" stroke="#00f0ff" stroke-width="2" filter="url(#glow)"/>
+  <!-- OLED Pixel Grid Accent -->
+  <rect x="148" y="126" width="400" height="210" rx="4" fill="none" stroke="#00f0ff" stroke-opacity="0.18" stroke-dasharray="4 4"/>
+  <!-- Waveform & Graphics on OLED -->
+  <path d="M 170 250 Q 210 175 250 250 T 330 250 T 410 250 T 490 250" fill="none" stroke="#00f0ff" stroke-width="3.5" filter="url(#glow)"/>
+  <circle cx="250" cy="250" r="5" fill="#00f0ff"/>
+  <circle cx="330" cy="250" r="5" fill="#00f0ff"/>
+  <circle cx="410" cy="250" r="5" fill="#00f0ff"/>
+  <text x="160" y="156" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#00f0ff">ISKRIN // 128x64 OLED</text>
+  <text x="160" y="316" font-family="JetBrains Mono, monospace" font-size="11" fill="#00f0ff" fill-opacity="0.8">FRAME: 01/24  |  EXPORT: C ARRAY</text>
+
+  <!-- Timeline / Export Strip -->
+  <rect x="128" y="374" width="440" height="76" rx="8" fill="#1a1f2e" stroke="#2d3748"/>
+  <text x="144" y="396" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">Frames &amp; Code Output</text>
+  <rect x="144" y="408" width="52" height="30" rx="4" fill="#000" stroke="#00f0ff"/>
+  <rect x="204" y="408" width="52" height="30" rx="4" fill="#000" stroke="#334155"/>
+  <rect x="264" y="408" width="52" height="30" rx="4" fill="#000" stroke="#334155"/>
+  <rect x="324" y="408" width="52" height="30" rx="4" fill="#000" stroke="#334155"/>
+  <rect x="466" y="408" width="88" height="30" rx="6" fill="#00f0ff"/>
+  <text x="510" y="427" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">Export C/H</text>
+
+  <!-- Right Inspector Panel -->
+  <rect x="588" y="94" width="156" height="356" rx="8" fill="#1a1f2e" stroke="#2d3748"/>
+  <text x="604" y="120" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Display Config</text>
+  <rect x="604" y="136" width="124" height="28" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="614" y="154" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">128 x 64 px</text>
+  <rect x="604" y="176" width="124" height="28" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="614" y="194" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">SSD1306 / SH1106</text>
+  <text x="604" y="232" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Layers</text>
+  <rect x="604" y="246" width="124" height="26" rx="5" fill="#00f0ff" fill-opacity="0.12" stroke="#00f0ff" stroke-opacity="0.5"/>
+  <text x="614" y="263" font-family="Inter, Arial, sans-serif" font-size="10" fill="#00f0ff">Waveform Layer</text>
+  <rect x="604" y="280" width="124" height="26" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="614" y="297" font-family="Inter, Arial, sans-serif" font-size="10" fill="#cbd5e1">Header Text</text>
+</svg>

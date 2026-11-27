@@ -12,7 +12,8 @@
             "JavaScript",
             "Python"
         ],
-        "sourceLink": "https://github.com/TawsifTorabi/AETHER_UAV"
+        "sourceLink": "https://github.com/TawsifTorabi/AETHER_UAV",
+        "detailsLink": "projects/aether-uav.html"
     },
     {
         "title": "UIU Mars Rover - AXIOS",
@@ -24,7 +25,8 @@
             "CPP"
         ],
         "sourceLink": "https://uiumarsrover.org/projects/yggdrasil-details.html",
-        "demoLink": "https://uiumarsrover.org/video/video_play.html?id=xgVbjqFUdvA&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20AXIOS%20%7C%20URC%20SAR%202025"
+        "demoLink": "https://uiumarsrover.org/video/video_play.html?id=xgVbjqFUdvA&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20AXIOS%20%7C%20URC%20SAR%202025",
+        "detailsLink": "projects/uiu-mars-rover-axios.html"
     },
     {
         "title": "UIU Mars Rover - YGGDRASIL",
@@ -36,7 +38,8 @@
             "CPP"
         ],
         "sourceLink": "https://uiumarsrover.org/projects/yggdrasil-details.html",
-        "demoLink": "https://uiumarsrover.org/video/video_play.html?id=uKANf94gSFs&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20YGGDRASIL%20%7C%20URC%20SAR%202024"
+        "demoLink": "https://uiumarsrover.org/video/video_play.html?id=uKANf94gSFs&title=UIU%20MARS%20ROVER%20TEAM%20%7C%20YGGDRASIL%20%7C%20URC%20SAR%202024",
+        "detailsLink": "projects/uiu-mars-rover-yggdrasil.html"
     },
     {
         "title": "KathalTech",
@@ -50,7 +53,24 @@
             "Electronics"
         ],
         "demoLink": "https://kathaltech.com/",
-        "demoLabel": "Visit Shop"
+        "demoLabel": "Visit Shop",
+        "detailsLink": "projects/kathaltech.html"
+    },
+    {
+        "title": "Iskrin - OLED Studio",
+        "description": "Web-based OLED Studio by Kathaltech featuring Canvas, Video, and Animation studios for designing and exporting graphics for OLED displays.",
+        "image": "assets/images/iskrin.svg",
+        "technologies": [
+            "JavaScript",
+            "HTML",
+            "CSS",
+            "OLED",
+            "Canvas"
+        ],
+        "demoLink": "https://iskrin.kathaltech.com/",
+        "demoLabel": "Open Studio",
+        "sourceLink": "https://github.com/TawsifTorabi/ishkrin",
+        "detailsLink": "projects/iskrin-oled-studio.html"
     },
     {
         "title": "Dynasale ERP",
@@ -65,7 +85,8 @@
             "Analytics"
         ],
         "demoLink": "https://kathaltech.com/",
-        "demoLabel": "Platform Info"
+        "demoLabel": "Platform Info",
+        "detailsLink": "projects/dynasale-erp.html"
     },
     {
         "title": "Xceptionist ERP",
@@ -79,11 +100,12 @@
             "Billing Engine"
         ],
         "demoLink": "https://xceptionist.com/",
-        "demoLabel": "Xceptionist"
+        "demoLabel": "Xceptionist",
+        "detailsLink": "projects/xceptionist-erp.html"
     },
     {
         "title": "IZB2B Management Portal",
-        "description": "Enterprise B2B management portal developed by Xceptionist, used by IZ P\u00e2tisserie & Cafe Pvt. Ltd. Controls large-scale B2B order lifecycles, kitchen dispatch queues, partner CRM, and financial diagnostics.",
+        "description": "Enterprise B2B management portal developed by Xceptionist, used by IZ Pâtisserie & Cafe Pvt. Ltd. Controls large-scale B2B order lifecycles, kitchen dispatch queues, partner CRM, and financial diagnostics.",
         "image": "assets/images/izb2b.jpg",
         "technologies": [
             "B2B Portal",
@@ -93,7 +115,8 @@
             "Supply Chain"
         ],
         "demoLink": "https://xceptionist.com/",
-        "demoLabel": "Live Deck"
+        "demoLabel": "Live Deck",
+        "detailsLink": "projects/izb2b-management-portal.html"
     },
     {
         "title": "PrinterWebsocket Framework",
@@ -104,7 +127,8 @@
             "javaScript",
             "WebSocket"
         ],
-        "sourceLink": "https://github.com/TawsifTorabi/PrinterWebsocket"
+        "sourceLink": "https://github.com/TawsifTorabi/PrinterWebsocket",
+        "detailsLink": "projects/printer-websocket-framework.html"
     },
     {
         "title": "MiDI2Arduino",
@@ -116,7 +140,8 @@
             "CSS"
         ],
         "demoLink": "https://tawsiftorabi.github.io/Midi2ArduinoTone",
-        "sourceLink": "https://github.com/TawsifTorabi/Midi2ArduinoTone"
+        "sourceLink": "https://github.com/TawsifTorabi/Midi2ArduinoTone",
+        "detailsLink": "projects/midi2arduino.html"
     },
     {
         "title": "BDIXscannerWeb",
@@ -128,7 +153,8 @@
             "CSS"
         ],
         "demoLink": "https://tawsiftorabi.github.io/BDIXscannerWeb",
-        "sourceLink": "https://github.com/TawsifTorabi/BDIXscannerWeb"
+        "sourceLink": "https://github.com/TawsifTorabi/BDIXscannerWeb",
+        "detailsLink": "projects/bdixscannerweb.html"
     },
     {
         "title": "RealtimeHTML Editor",
@@ -140,7 +166,22 @@
             "CSS"
         ],
         "demoLink": "https://tawsiftorabi.github.io/realtimeHTML",
-        "sourceLink": "https://github.com/TawsifTorabi/realtimeHTML"
+        "sourceLink": "https://github.com/TawsifTorabi/realtimeHTML",
+        "detailsLink": "projects/realtimehtml-editor.html"
+    },
+    {
+        "title": "CIT Pairwise Combination Table Generator",
+        "description": "Generates minimal pairwise covering arrays for Combinatorial Interaction Testing (CIT) using the In-Parameter-Order (IPO) algorithm, with presets and CSV export.",
+        "image": "assets/images/tools/cit-pairwise-generator.svg",
+        "technologies": [
+            "JavaScript",
+            "HTML",
+            "CSS",
+            "Combinatorial Testing"
+        ],
+        "demoLink": "tools/cit-pairwise-generator.html",
+        "demoLabel": "Open Tool",
+        "detailsLink": "projects/cit-pairwise-generator.html"
     },
     {
         "title": "UCAMextended Extension",
@@ -150,7 +191,8 @@
             "JavaScript"
         ],
         "demoLink": "https://tawsiftorabi.github.io/ucamextended",
-        "sourceLink": "https://github.com/TawsifTorabi/ucamextended"
+        "sourceLink": "https://github.com/TawsifTorabi/ucamextended",
+        "detailsLink": "projects/ucamextended-extension.html"
     },
     {
         "title": "Web Photobooth",
@@ -166,7 +208,8 @@
             "WebSocket"
         ],
         "demoLink": "https://tawsiftorabi.github.io/Web_Photobooth",
-        "sourceLink": "https://github.com/TawsifTorabi/Web_Photobooth"
+        "sourceLink": "https://github.com/TawsifTorabi/Web_Photobooth",
+        "detailsLink": "projects/web-photobooth.html"
     },
     {
         "title": "AurnaLightbox",
@@ -176,7 +219,8 @@
             "JavaScript"
         ],
         "demoLink": "https://tawsiftorabi.github.io/AurnaLightbox",
-        "sourceLink": "https://github.com/TawsifTorabi/AurnaLightbox"
+        "sourceLink": "https://github.com/TawsifTorabi/AurnaLightbox",
+        "detailsLink": "projects/aurnalightbox.html"
     },
     {
         "title": "MiniForum",
@@ -189,7 +233,8 @@
             "PHP",
             "MySQL"
         ],
-        "sourceLink": "https://github.com/TawsifTorabi/MiniForum/"
+        "sourceLink": "https://github.com/TawsifTorabi/MiniForum/",
+        "detailsLink": "projects/miniforum.html"
     },
     {
         "title": "UIUcse",
@@ -201,7 +246,8 @@
             "CSS"
         ],
         "demoLink": "https://tawsiftorabi.github.io/UIUcse",
-        "sourceLink": "https://github.com/TawsifTorabi/UIUcse"
+        "sourceLink": "https://github.com/TawsifTorabi/UIUcse",
+        "detailsLink": "projects/uiucse.html"
     },
     {
         "title": "DocChamber",
@@ -214,7 +260,8 @@
             "PHP",
             "MySQL"
         ],
-        "sourceLink": "https://github.com/TawsifTorabi/DocChamber_Appointment_System"
+        "sourceLink": "https://github.com/TawsifTorabi/DocChamber_Appointment_System",
+        "detailsLink": "projects/docchamber.html"
     },
     {
         "title": "WeeklySalesRegister",
@@ -227,6 +274,7 @@
             "PHP",
             "SQLite"
         ],
-        "sourceLink": "https://github.com/TawsifTorabi/WeeklySalesRegister"
+        "sourceLink": "https://github.com/TawsifTorabi/WeeklySalesRegister",
+        "detailsLink": "projects/weeklysalesregister.html"
     }
 ]

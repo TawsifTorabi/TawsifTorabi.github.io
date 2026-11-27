@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocChamber | Projects | Tawsif Torabi</title>
+  <meta name="description" content="A lightweight PHP &amp; MySQL web application for medical centers and doctor chambers, supporting patient registration/login, appointment booking, token generation, and an admin/staff management dashboard (`dashboard.php`, `create-new-token.php`, `history.php`, `hospitals.php`).">
+  <link rel="icon" type="image/x-icon" href="../assets/images/tawsif-torabi-white-icon-logo.png">
+
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..600;1,14..32,300..600&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/style.css?v=2.5">
+
+  <style>
+    .project-detail-section {
+      padding-top: calc(var(--nav-height) + 48px);
+      min-height: calc(100vh - 200px);
+    }
+    .project-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      text-decoration: none;
+    }
+    .project-back-link:hover {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+    .project-hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .project-hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0;
+    }
+    @media (max-width: 860px) {
+      .project-hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .project-hero-media {
+      background: var(--bg-surface-subtle);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      max-height: 400px;
+      overflow: hidden;
+    }
+    @media (max-width: 860px) {
+      .project-hero-media {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+    .project-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .project-hero-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .project-hero-info h1 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0 0 8px 0;
+    }
+    .project-hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 0 0 18px 0;
+      line-height: 1.5;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .detail-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .detail-card h2 i {
+      color: var(--accent-primary);
+    }
+    .detail-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin: 0 0 12px 0;
+    }
+    .detail-card p:last-child {
+      margin-bottom: 0;
+    }
+    .workaround-item {
+      padding: 14px 16px;
+      background: var(--bg-surface-subtle);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+    .workaround-item:last-child {
+      margin-bottom: 0;
+    }
+    .workaround-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 6px 0;
+    }
+    .workaround-item p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--text-secondary);
+    }
+    .blog-ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .blog-ref-item a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+    .blog-ref-item a:hover {
+      border-color: var(--accent-primary);
+      transform: translateX(3px);
+      color: var(--accent-primary);
+    }
+    .blog-ref-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--accent-primary-subtle);
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" id="mainNav">
+  <div class="nav-container">
+    <a class="nav-brand" href="../">
+      <img src="../assets/images/tawsif-torabi-white-icon-logo.png" class="nav-brand-img" alt="Logo">
+      <span class="nav-brand-text">Tawsif Torabi</span>
+      <span class="nav-brand-badge">Portfolio &amp; Research</span>
+    </a>
+
+    <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link-item"><a href="../#home">&larr; Portfolio Home</a></li>
+      <li class="nav-link-item"><a href="../#bio">Bio</a></li>
+      <li class="nav-link-item"><a href="../#publications">Publications</a></li>
+      <li class="nav-link-item active"><a href="../#projects">Projects</a></li>
+      <li class="nav-link-item"><a href="../#experience">Experience</a></li>
+      <li class="nav-link-item"><a href="../#gallery">Gallery</a></li>
+      <li class="nav-link-item"><a href="../#blog">Blog</a></li>
+      <li class="nav-link-item"><a href="../tools">Tools</a></li>
+      <li class="nav-link-item"><a href="../resume">Resume</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+        <i class="fa fa-moon-o" id="themeIcon"></i>
+      </button>
+      <a href="https://github.com/TawsifTorabi" target="_blank" class="theme-toggle-btn" title="GitHub Profile">
+        <i class="fa fa-github"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="section-wrapper project-detail-section">
+  <div class="container-main">
+    <a href="../#projects" class="project-back-link">
+      <i class="fa fa-arrow-left"></i> Back to Notable Projects
+    </a>
+
+    <div class="project-hero-card">
+      <div class="project-hero-grid">
+        <div class="project-hero-media">
+          <img src="../assets/images/DocChamber.png" alt="DocChamber">
+        </div>
+        <div class="project-hero-info">
+          <span class="section-pretitle" style="align-self: flex-start;"><i class="fa fa-code-fork"></i> Project Case Study</span>
+          <h1>DocChamber</h1>
+          <p class="project-hero-subtitle">PHP &amp; MySQL Doctor Chamber Appointment &amp; Tokenization System</p>
+          <div class="project-techs" style="margin-bottom: 20px;">
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+            <span class="tech-pill">PHP</span>
+            <span class="tech-pill">MySQL</span>
+          </div>
+          <div class="project-links-row">
+            <a href="https://github.com/TawsifTorabi/DocChamber_Appointment_System" target="_blank" rel="noopener" class="btn-proj-link"><i class="fa fa-github"></i> Source Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h2><i class="fa fa-info-circle"></i> Project Details &amp; Architecture</h2>
+        <p>A lightweight PHP &amp; MySQL web application for medical centers and doctor chambers, supporting patient registration/login, appointment booking, token generation, and an admin/staff management dashboard (`dashboard.php`, `create-new-token.php`, `history.php`, `hospitals.php`).</p>
+      </div>
+
+      <div class="detail-card">
+        <h2><i class="fa fa-wrench"></i> Engineering Workarounds &amp; Solutions</h2>
+        <div class="workaround-item"><h3>AJAX Signup &amp; Token Queue Separation</h3><p>Separated patient-facing booking (`signupAjax.php`, `ajax.php`) from staff token management (`admin/`, `create-new-token.php`) using clean MySQL tables (`users`, `appointments`, `history`, `hospitals`).</p></div>
+      </div>
+
+      <div class="detail-card">
+        <h2><i class="fa fa-rss"></i> Related Posts on Faltu Coder Blog</h2>
+        <ul class="blog-ref-list">
+          <li class="blog-ref-item"><a href="https://faltucoder.blogspot.com/2023/02/environment-setup-for-dbms-using-xampp.html" target="_blank" rel="noopener"><span><i class="fa fa-file-text-o" style="margin-right:8px; color:var(--accent-primary);"></i>Environment Setup for DBMS using XAMPP</span><span class="blog-ref-tag">PHP / DBMS / XAMPP</span></a></li>
+        </ul>
+        <div style="margin-top: 14px;">
+          <a href="https://faltucoder.blogspot.com/" target="_blank" style="font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+            Browse all articles on faltucoder.blogspot.com &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container-main">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Gazi Tawsif Turabi</h4>
+        <p>
+          Robotics &amp; Computer Science Enthusiast based in Dhaka, Bangladesh. Passionate about autonomous rovers, embedded firmware, web architectures, and human-computer interactions.
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 14px;">
+          <i class="fa fa-envelope-o" style="color: var(--accent-primary);"></i> tawsiftorabi.jr@gmail.com<br>
+          <i class="fa fa-phone" style="color: var(--accent-primary);"></i> +880 186 2930 437
+        </p>
+        <div class="social-links-row" style="justify-content: flex-start; margin-top: 16px;">
+          <a class="social-icon-btn fb" href="https://facebook.com/tawsif.torabi" target="_blank"><i class="fa fa-facebook"></i></a>
+          <a class="social-icon-btn yt" href="https://youtube.com/amazingvangari" target="_blank"><i class="fa fa-youtube-play"></i></a>
+          <a class="social-icon-btn gh" href="https://github.com/tawsiftorabi" target="_blank"><i class="fa fa-github"></i></a>
+          <a class="social-icon-btn in" href="https://www.linkedin.com/in/tawsiftorabi/" target="_blank"><i class="fa fa-linkedin"></i></a>
+          <a class="social-icon-btn scholar" href="https://scholar.google.com/citations?user=WMEc9UgAAAAJ&hl=en&authuser=1" target="_blank"><i class="fa fa-graduation-cap"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-list">
+          <li><a href="../#home"><i class="fa fa-angle-right"></i> Home / Bio</a></li>
+          <li><a href="../#publications"><i class="fa fa-angle-right"></i> Publications</a></li>
+          <li><a href="../#projects"><i class="fa fa-angle-right"></i> Notable Projects</a></li>
+          <li><a href="../#experience"><i class="fa fa-angle-right"></i> Experience &amp; Activities</a></li>
+          <li><a href="../#gallery"><i class="fa fa-angle-right"></i> Image Gallery</a></li>
+          <li><a href="../#blog"><i class="fa fa-angle-right"></i> Recent Blogs</a></li>
+          <li><a href="../tools"><i class="fa fa-angle-right"></i> Tools</a></li>
+          <li><a href="../resume"><i class="fa fa-angle-right"></i> Resume &amp; CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Web Blogs &amp; Links</h4>
+        <ul class="footer-links-list">
+          <li><a href="https://faltucoder.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Faltu Coder Blog</a></li>
+          <li><a href="https://amazingvangari.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Vangari Blog</a></li>
+          <li><a href="https://tawsiftorabi.blogspot.com" target="_blank"><i class="fa fa-rss"></i> Personal Blog</a></li>
+          <li><a href="https://uiumarsrover.org" target="_blank"><i class="fa fa-space-shuttle"></i> UIU Mars Rover Team</a></li>
+          <li><a href="https://github.com/TawsifTorabi/AurnaLightbox" target="_blank"><i class="fa fa-code"></i> Aurna Lightbox Library</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        Designed &amp; Developed with <i class="fa fa-heart" style="color: #ef4444;"></i> by <strong>Tawsif Torabi</strong>
+      </div>
+      <div>
+        Hosted with <i class="fa fa-github"></i> on GitHub Pages • Minimal &amp; Reader-Friendly Redesign
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button onclick="topFunction()" id="BTT" title="Scroll to top" aria-label="Back to top">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  function updateThemeIcon(theme) {
+    if (!themeIcon) return;
+    themeIcon.className = theme === 'dark' ? 'fa fa-sun-o' : 'fa fa-moon-o';
+  }
+
+  updateThemeIcon(root.getAttribute('data-theme') || 'light');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const activeTheme = root.getAttribute('data-theme') || 'light';
+      const newTheme = activeTheme === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const btt = document.getElementById('BTT');
+    if (btt) btt.style.display = winScroll > 300 ? 'flex' : 'none';
+    const nav = document.getElementById('mainNav');
+    if (nav) nav.classList.toggle('scrolled', winScroll > 40);
+  });
+
+  function topFunction() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  }
+</script>
+
+</body>
+</html>
